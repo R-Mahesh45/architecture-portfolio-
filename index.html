@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh Anil Rathod — Architecture Portfolio</title>
+  <meta name="description" content="Architecture Portfolio of Mahesh Anil Rathod (B.Arch, Mumbai University). Climate-responsive, structurally honest, and human-centric architectural works." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #111111;
+      --bg-card-dark: #1A1A1A;
+      --bg-stone: #ECE9E2;
+      --bg-card-stone: #E3DFD6;
+      --text-light: #F5F4F0;
+      --text-muted-light: #A8A6A1;
+      --text-dark: #141414;
+      --text-muted-dark: #52504C;
+      --accent: #C65D3B;
+      --hairline-dark: rgba(255, 255, 255, 0.12);
+      --hairline-light: rgba(20, 20, 20, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Sticky Minimal Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 0.78rem;
+      color: var(--text-muted-light);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-light);
+    }
+
+    /* Typography */
+    .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 48px;
+      background: var(--bg-dark);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted-light);
+      margin-top: 10px;
+      font-weight: 400;
+    }
+
+    .hero-manifesto {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-dark);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-manifesto p {
+      font-size: 0.92rem;
+      color: var(--text-muted-light);
+      max-width: 78%;
+    }
+
+    .hero-manifesto strong {
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .starburst {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: var(--text-light);
+    }
+
+    /* Interactive Canva Folio Embed */
+    .folio-section {
+      padding: 8px 0 56px;
+      background: var(--bg-dark);
+    }
+
+    .embed-frame {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 141.4286%;
+      background: #1A1A1A;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-dark);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .embed-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted-light);
+    }
+
+    .embed-caption a {
+      color: var(--text-light);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline-dark);
+      padding-bottom: 2px;
+    }
+
+    /* Stone Editorial Section */
+    .section-stone {
+      background: var(--bg-stone);
+      color: var(--text-dark);
+      padding: 64px 0;
+    }
+
+    .section-stone p {
+      color: var(--text-muted-dark);
+      font-size: 0.96rem;
+    }
+
+    .divider-light {
+      height: 1px;
+      background: var(--hairline-light);
+      margin: 40px 0;
+    }
+
+    /* 5 Principles List */
+    .principles {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .principle-item {
+      padding: 18px;
+      background: var(--bg-card-stone);
+      border-left: 2px solid var(--text-dark);
+    }
+
+    .principle-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .principle-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .principle-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted-dark);
+      line-height: 1.5;
+    }
+
+    /* Dark Works Section */
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 64px 0;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--hairline-dark);
+      padding: 24px 20px;
+      border-radius: 4px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-meta span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted-light);
+      line-height: 1.6;
+    }
+
+    /* Contact Footer */
+    footer {
+      background: var(--bg-stone);
+      color: var(--text-dark);
+      padding: 64px 0 48px;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 18px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      opacity: 0.88;
+    }
+
+    .contact-btn span.label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted-light);
+    }
+
+    .location-line {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-light);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted-dark);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">MAR / B.ARCH</a>
+      <nav>
+        <a href="#folio">Folio</a>
+        <a href="#about">Philosophy</a>
+        <a href="#works">Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container">
+      <span class="kicker">Architecture Portfolio</span>
+      <h1>MAHESH ANIL RATHOD</h1>
+      <p class="hero-sub">B.Arch &nbsp;|&nbsp; Mumbai University</p>
+
+      <div class="hero-manifesto">
+        <p>
+          <strong>Climate as Architect. Void as Space.</strong>
+          Climate-responsive designs, passive cooling systems, and human-centric spatial architecture rooted in Indian contexts.
+        </p>
+        <svg class="starburst" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <line x1="50" y1="8" x2="50" y2="92" />
+            <line x1="8" y1="50" x2="92" y2="50" />
+            <line x1="20.3" y1="20.3" x2="79.7" y2="79.7" />
+            <line x1="79.7" y1="20.3" x2="20.3" y2="79.7" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Visual Folio (Live Canva Embed) -->
+  <section id="folio" class="folio-section">
+    <div class="container">
+      <div class="embed-frame">
+        <iframe
+          loading="lazy"
+          src="https://www.canva.com/design/DAHdmOTfXHM/_asPwv08SQmqljO5TBI6RQ/view?embed"
+          allowfullscreen="allowfullscreen"
+          allow="fullscreen"
+          title="Mahesh Anil Rathod — Visual Architecture Portfolio">
+        </iframe>
+      </div>
+      <div class="embed-caption">
+        <span class="mono">VISUAL MONOGRAPH (6 SPREADS)</span>
+        <a href="https://www.canva.com/design/DAHdmOTfXHM/_asPwv08SQmqljO5TBI6RQ/view" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & 5 Design Principles -->
+  <section id="about" class="section-stone">
+    <div class="container">
+      <span class="kicker">Profile</span>
+      <h2>About</h2>
+      <p>
+        Mahesh Anil Rathod is a Bachelor of Architecture graduate from Mumbai University. His work approaches every site as an interconnected system—balancing passive climate response, structural clarity, local materiality, and everyday usability across institutional campuses, civic libraries, transit infrastructure, high-rise housing, landscapes, and interiors.
+      </p>
+
+      <div class="divider-light"></div>
+
+      <span class="kicker">Manifesto</span>
+      <h2>Design Principles</h2>
+      <div class="principles">
+        <div class="principle-item">
+          <span class="principle-num">01 / CLIMATE</span>
+          <div class="principle-title">Climate as the First Architect</div>
+          <div class="principle-desc">Letting sun, wind, and terrain shape architectural form through perforated jali walls, calibrated room heights, and shaded micro-climates.</div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">02 / VOID</span>
+          <div class="principle-title">Void as Active Space</div>
+          <div class="principle-desc">Treating courtyards, open-air study voids, and column-free ground planes as the true social anchors where community life unfolds.</div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">03 / NATURE</span>
+          <div class="principle-title">Designing Around What Already Lives</div>
+          <div class="principle-desc">Preserving existing trees and respecting natural contours so architecture belongs to its site rather than erasing it.</div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">04 / HONESTY</span>
+          <div class="principle-title">Structural Honesty for Public Freedom</div>
+          <div class="principle-desc">Using purposeful engineering—such as long-span cable suspension—to liberate ground-level public gathering spaces.</div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">05 / INCLUSIVITY</span>
+          <div class="principle-title">Quiet Inclusivity &amp; Clear Zoning</div>
+          <div class="principle-desc">Applying Universal Design and intuitive Private, Semi-Public, and Public circulation so spaces welcome every age and ability.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Works (01–06) -->
+  <section id="works" class="section-dark">
+    <div class="container">
+      <span class="kicker">Selected Works</span>
+      <h2>Projects 01 — 06</h2>
+
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-header">
+            <h3>The School at Wardha</h3>
+            <span class="project-index">01</span>
+          </div>
+          <div class="project-meta">
+            <span>Institutional</span>
+            <span>Wardha, Maharashtra</span>
+            <span>21,032 Sq. M.</span>
+          </div>
+          <p>
+            Designed for a hot, dry region near Wardha, this primary and secondary school wraps around a preserved existing tree. Alternating classrooms with open play courts, perforated jali facades, calibrated room heights, and a patterned shaded canopy drive passive cross-ventilation and cool micro-climates.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Proposed Library at Pune</h3>
+            <span class="project-index">02</span>
+          </div>
+          <div class="project-meta">
+            <span>Civic Architecture</span>
+            <span>Pune, Maharashtra</span>
+            <span>Concept: Three Books</span>
+          </div>
+          <p>
+            Inspired by three stacked books, alternating voids create open-air study terraces and vegetated buffers tuned to Pune's climate and western views. A structural suspension system (150 mm cables, 1.5 m dia. columns, 210 mm deck slabs, ISMB 600/300 steel framing) leaves the ground floor completely column-free for a stepped public amphitheatre.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Mass Housing, Pune</h3>
+            <span class="project-index">03</span>
+          </div>
+          <div class="project-meta">
+            <span>Residential</span>
+            <span>Pune, Maharashtra</span>
+            <span>20 Floors</span>
+          </div>
+          <p>
+            A 20-story residential development grounded in Universal Design principles for all age groups. Drawing inspiration from Charles Correa's contextual modernism, the tower optimizes flat orientation, daylighting, aesthetics, and everyday livability at high density.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Intracity Bus Stand, Mumbai</h3>
+            <span class="project-index">04</span>
+          </div>
+          <div class="project-meta">
+            <span>Transit Infrastructure</span>
+            <span>ISBT Khandeshwar, Navi Mumbai</span>
+          </div>
+          <p>
+            Positioned at a developing Navi Mumbai node connecting rail, metro, roadways, and the international airport. Organized with 2 bus and 2 car entry/exit points and strict three-tier zoning: Private (traffic supervisor, superintendent, CCTV), Semi-Public (police room), and Public (waiting halls, ticket counters, request room, and a dedicated free wheelchair room).
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Farm House, Western Ghats</h3>
+            <span class="project-index">05</span>
+          </div>
+          <div class="project-meta">
+            <span>Landscape</span>
+            <span>Pune–Mumbai Corridor</span>
+          </div>
+          <p>
+            A terrain-driven landscape intervention responding to the undulating topography of Maharashtra's Western Ghats, programmed into distinct leisure, play, and botanical zones anchored by locally available native flora including Neem.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3>Kalpetta Restaurant, Kerala</h3>
+            <span class="project-index">06</span>
+          </div>
+          <div class="project-meta">
+            <span>Hospitality Interior</span>
+            <span>Kalpetta, Kerala</span>
+          </div>
+          <p>
+            A South Indian-themed restaurant interior celebrating tactile warmth through natural wooden finishes, handcrafted tables and chairs, and a fluid transition from intimate indoor dining to semi-open greenery.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div class="container">
+      <span class="kicker">Get in Touch</span>
+      <h2>Let's Connect</h2>
+      <p>Open to architectural collaborations, spatial design opportunities, and design conversations.</p>
+
+      <div class="contact-grid">
+        <a class="contact-btn" href="tel:+919146395271">
+          <span>+91 9146395271</span>
+          <span class="label">Call ↗</span>
+        </a>
+        <a class="contact-btn" href="mailto:maheshrathod2236@gmail.com">
+          <span>maheshrathod2236@gmail.com</span>
+          <span class="label">Email ↗</span>
+        </a>
+        <a class="contact-btn" href="https://www.linkedin.com/in/mahesh-rathod-83a9a1278?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">
+          <span>Mahesh Rathod</span>
+          <span class="label">LinkedIn ↗</span>
+        </a>
+        <a class="contact-btn" href="https://instagram.com/gre_enarchi" target="_blank" rel="noopener">
+          <span>@gre_enarchi</span>
+          <span class="label">Instagram ↗</span>
+        </a>
+      </div>
+
+      <div class="location-line">
+        <span>BANDRA, MUMBAI, MAHARASHTRA</span>
+        <span>© 2026 MAHESH ANIL RATHOD</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
